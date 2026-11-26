@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ôn luyện 76 câu trắc nghiệm nghe hiểu tiếng Trung từ bài 6 đến bài 9, có chấm điểm và xem lại đáp án.">
+  <meta name="theme-color" content="#f4f6ef">
+  <title>Ôn tập tiếng Trung · Bài 6–9</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f6ef;
+      --surface: #fff;
+      --ink: #182c24;
+      --muted: #52665c;
+      --line: #dbe4da;
+      --green: #215842;
+      --green-dark: #184331;
+      --green-soft: #e9f2e7;
+      --green-text: #20553e;
+      --red: #882f2c;
+      --red-soft: #fff1ee;
+      --gold: #735016;
+      --gold-soft: #fff7e4;
+      font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 280px; }
+    button, summary { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .55; }
+    button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible + .option {
+      outline: 3px solid #3f7e61;
+      outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .wrap { width: min(1184px, calc(100% - 64px)); margin: 0 auto; }
+    .top { border-bottom: 1px solid var(--line); background: var(--surface); }
+    .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 67px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: -.02em; }
+    .brand b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--green); color: #fff; font: 700 1.25rem 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+    .top-caption { color: var(--muted); font-size: .875rem; }
+    .hero { padding: 38px 0 29px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-weight: 780; letter-spacing: -.055em; font-size: clamp(2.1rem, 5vw, 3.55rem); line-height: 1.1; }
+    .hero p { margin-top: 12px; color: var(--muted); line-height: 1.6; }
+    .layout { display: grid; grid-template-columns: 236px minmax(0, 1fr) 226px; gap: 18px; align-items: start; padding-bottom: 36px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 2px 5px #203c2b08; }
+    .sidebar, .overview { padding: 16px; }
+    .panel-heading { font-size: .9375rem; letter-spacing: -.015em; margin: 1px 0 14px; }
+    .lesson { margin-top: 8px; }
+    .lesson summary { display: flex; align-items: center; gap: 9px; list-style: none; cursor: pointer; padding: 8px 5px; border-radius: 8px; }
+    .lesson summary::-webkit-details-marker { display: none; }
+    .lesson summary::after { content: ''; width: 6px; height: 6px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin: -3px 3px 0 auto; }
+    .lesson[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+    .lesson summary:hover { background: var(--page); }
+    .lesson-number { display: grid; place-items: center; flex: 0 0 29px; height: 29px; background: #eef2eb; color: var(--green); border-radius: 8px; font-size: .875rem; font-weight: 740; }
+    .lesson-title { display: grid; gap: 1px; font-weight: 700; font-size: .875rem; }
+    .lesson-title small { font-size: .75rem; color: var(--muted); font-weight: 500; }
+    .sections { display: grid; gap: 3px; margin: 3px 0 3px 12px; padding-left: 8px; border-left: 1px solid var(--line); }
+    .section-button { display: flex; justify-content: space-between; gap: 5px; align-items: center; border: 0; border-radius: 8px; text-align: left; padding: 8px 7px; color: var(--muted); background: transparent; font-size: .8125rem; line-height: 1.35; }
+    .section-button:hover, .section-button[aria-current="true"] { background: var(--green-soft); color: var(--green-text); }
+    .section-button[aria-current="true"] { font-weight: 750; }
+    .section-count { white-space: nowrap; font-size: .75rem; }
+    .quiz { min-width: 0; }
+    .quiz-head { padding: 21px 23px 19px; border-bottom: 1px solid var(--line); }
+    .quiz-kicker { color: var(--green-text); font-weight: 700; font-size: .8125rem; margin-bottom: 5px; }
+    #section-title { font-size: clamp(1.28rem, 3vw, 1.68rem); letter-spacing: -.035em; line-height: 1.3; }
+    .question-area { padding: 22px 23px; }
+    .question-caption { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 9px; margin-bottom: 14px; }
+    #question-title { font-size: 1.15rem; letter-spacing: -.02em; scroll-margin-top: 12px; }
+    .position { color: var(--muted); font-size: .875rem; }
+    .player { background: var(--green-soft); padding: 12px; border-radius: 13px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .button { border: 1px solid var(--line); background: var(--surface); border-radius: 9px; color: var(--ink); padding: 9px 12px; min-height: 42px; font-weight: 680; font-size: .875rem; }
+    .button:not(:disabled):hover { background: #f4f7f1; }
+    .button.primary { background: var(--green); color: #fff; border-color: var(--green); }
+    .button.primary:not(:disabled):hover { background: var(--green-dark); }
+    .button.text { background: transparent; border-color: transparent; }
+    .play { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .play svg { width: 17px; height: 17px; fill: currentColor; }
+    .audio-note { color: var(--muted); font-size: .8125rem; line-height: 1.45; margin: 8px 0 0; }
+    .voice-message, .transcript { margin-top: 10px; padding: 11px 12px; border-radius: 9px; background: #f2f6f0; color: var(--green-text); line-height: 1.65; white-space: pre-line; }
+    .voice-message { font-size: .875rem; background: var(--gold-soft); color: var(--gold); }
+    .zh { font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif; }
+    .transcript { font-size: 1.06rem; }
+    fieldset { margin: 20px 0 0; padding: 0; min-width: 0; border: 0; }
+    .options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+    .option-wrapper { position: relative; min-width: 0; }
+    .option { display: flex; height: 100%; align-items: center; gap: 9px; min-height: 63px; border: 1px solid var(--line); border-radius: 11px; padding: 9px; cursor: pointer; }
+    .option-wrapper input:not(:disabled) + .option:hover { border-color: #779b80; background: #f8faf6; }
+    .option-content { min-width: 0; }
+    .option-text { display: block; font-size: 1.06rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .letter { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border-radius: 7px; font-size: .8125rem; font-weight: 750; background: #eef2eb; color: #385247; }
+    .option-wrapper input:checked + .option { background: var(--green-soft); border-color: var(--green); }
+    .option-wrapper input:checked + .option .letter, .option.correct .letter { background: var(--green); color: #fff; }
+    .option-wrapper input:disabled + .option { cursor: default; }
+    .option.correct { background: var(--green-soft); border-color: #518064; }
+    .option-wrapper input:checked + .option.incorrect { background: var(--red-soft); border-color: #ad5b52; }
+    .option-wrapper input:checked + .option.incorrect .letter { background: var(--red); }
+    .answer-status { display: block; font-size: .75rem; font-weight: 650; margin-top: 2px; color: var(--green-text); }
+    .incorrect .answer-status { color: var(--red); }
+    .feedback { display: grid; gap: 5px; margin-top: 14px; padding: 11px 12px; border-radius: 10px; background: var(--green-soft); color: var(--green-text); font-size: .875rem; line-height: 1.55; }
+    .feedback.incorrect { background: var(--red-soft); color: var(--red); }
+    .feedback.unanswered { background: var(--gold-soft); color: var(--gold); }
+    .quiz-foot { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; justify-content: space-between; padding: 15px 23px; border-top: 1px solid var(--line); }
+    .overview .panel-heading { margin-bottom: 9px; }
+    .progress-text { color: var(--muted); font-size: .875rem; }
+    progress { display: block; width: 100%; height: 7px; margin: 10px 0 15px; border: 0; border-radius: 8px; overflow: hidden; background: #dde8dc; accent-color: var(--green); }
+    progress::-webkit-progress-bar { background: #dde8dc; }
+    progress::-webkit-progress-value { background: var(--green); border-radius: 8px; }
+    progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
+    .number-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 5px; margin-bottom: 15px; }
+    .number { padding: 0; min-height: 37px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); font-size: .8125rem; font-weight: 680; }
+    .number.done { background: var(--green-soft); color: var(--green-text); }
+    .number.missed { background: var(--red-soft); color: var(--red); }
+    .number.unanswered { background: var(--gold-soft); color: var(--gold); }
+    .number[aria-current="true"] { outline: 2px solid var(--green); outline-offset: -2px; color: var(--green-dark); }
+    .number:focus-visible { outline-offset: 2px; }
+    .overview .action { display: block; width: 100%; }
+    .overview .action + .action { margin-top: 7px; }
+    .score { border-radius: 10px; background: var(--green-soft); color: var(--green-text); padding: 9px 11px; margin-bottom: 10px; }
+    .score strong { font-size: 1.35rem; font-weight: 800; }
+    .score p { font-size: .8125rem; margin-top: 3px; }
+    dialog { width: min(420px, calc(100% - 32px)); border: 1px solid var(--line); border-radius: 15px; padding: 21px; color: var(--ink); box-shadow: 0 16px 40px #14281f26; }
+    dialog::backdrop { background: #182c2480; }
+    dialog h2 { font-size: 1.2rem; }
+    dialog p { margin-top: 8px; color: var(--muted); line-height: 1.55; }
+    dialog form { display: flex; margin-top: 17px; gap: 8px; justify-content: end; flex-wrap: wrap; }
+    @media (max-width: 1020px) {
+      .layout { grid-template-columns: 205px minmax(0, 1fr); }
+      .sidebar { grid-row: span 2; }
+      .overview { grid-column: 2; }
+      .number-grid { grid-template-columns: repeat(auto-fit, minmax(38px, 1fr)); }
+    }
+    @media (max-width: 670px) {
+      .wrap { width: calc(100% - 28px); }
+      .top-inner { min-height: 58px; }
+      .top-caption { display: none; }
+      .hero { padding: 24px 0 18px; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .sidebar, .overview { grid-column: auto; grid-row: auto; }
+      .sidebar { padding: 12px; }
+      .sidebar .panel-heading { margin-bottom: 3px; }
+      #lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; align-items: start; }
+      .lesson { margin-top: 4px; }
+      .lesson summary { padding: 6px 3px; }
+      .lesson-title small { display: none; }
+      .quiz-head, .question-area, .quiz-foot { padding: 15px; }
+      .options { grid-template-columns: minmax(0, 1fr); }
+      .option { min-height: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner">
+    <div class="brand"><b aria-hidden="true" lang="zh-Hans">汉</b><span>Ôn tập tiếng Trung</span></div>
+    <span class="top-caption">Luyện nghe hiểu</span>
+  </div></header>
+
+  <main class="wrap">
+    <header class="hero">
+      <h1>Trắc nghiệm tiếng Trung</h1>
+      <p>Bài 6–9 · <span id="total">76</span> câu. Chọn một phần để luyện tập và chấm điểm sau khi làm.</p>
+    </header>
+
+    <div class="layout">
+      <nav class="panel sidebar" aria-labelledby="lesson-heading">
+        <h2 id="lesson-heading" class="panel-heading">Chọn bài</h2>
+        <div id="lessons"></div>
+      </nav>
+
+      <section class="panel quiz" aria-labelledby="section-title">
+        <header class="quiz-head">
+          <p id="section-kicker" class="quiz-kicker"></p>
+          <h2 id="section-title"></h2>
+        </header>
+        <div class="question-area">
+          <div class="question-caption">
+            <h3 id="question-title" tabindex="-1"></h3>
+            <span id="position" class="position"></span>
+          </div>
+          <div class="player">
+            <button id="listen" class="button primary play" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zm12-1.8a5.3 5.3 0 0 1 0 9.6l-.8-1.8a3.3 3.3 0 0 0 0-6zm2-4a9.4 9.4 0 0 1 0 17.6l-.7-1.9a7.4 7.4 0 0 0 0-13.8z"/></svg>
+              <span id="listen-label">Nghe câu này</span>
+            </button>
+            <button id="transcript-toggle" class="button text" type="button" aria-controls="transcript" aria-expanded="false">Xem lời thoại</button>
+          </div>
+          <p class="audio-note">Câu nghe mô phỏng dựa trên các lựa chọn trong ảnh.</p>
+          <p id="voice-message" class="voice-message" role="status" hidden></p>
+          <p id="transcript" class="transcript zh" lang="zh-Hans" hidden></p>
+
+          <fieldset>
+            <legend class="visually-hidden">Chọn một đáp án</legend>
+            <div id="options" class="options"></div>
+          </fieldset>
+          <div id="feedback" class="feedback" role="status" hidden></div>
+        </div>
+        <footer class="quiz-foot">
+          <button id="previous" class="button" type="button">Câu trước</button>
+          <button id="next" class="button" type="button">Câu tiếp</button>
+        </footer>
+      </section>
+
+      <aside class="panel overview" aria-labelledby="progress-heading">
+        <h2 id="progress-heading" class="panel-heading">Tiến độ phần này</h2>
+        <p id="progress-text" class="progress-text" role="status"></p>
+        <progress id="progress" aria-label="Số câu đã chọn"></progress>
+        <nav id="number-grid" class="number-grid" aria-label="Chuyển câu hỏi"></nav>
+        <div id="score" class="score" role="status" hidden></div>
+        <button id="submit" class="button primary action" type="button">Chấm điểm</button>
+        <button id="review" class="button primary action" type="button" hidden>Xem câu cần ôn</button>
+        <button id="reset" class="button action" type="button" hidden>Làm lại phần này</button>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="confirmation" aria-labelledby="dialog-title">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-description"></p>
+    <form method="dialog">
+      <button class="button" value="cancel" autofocus>Quay lại</button>
+      <button id="confirm-button" class="button primary" value="confirm"></button>
+    </form>
+  </dialog>
+
+  <script id="question-bank">
+    // Each row contains the printed question number, key, sample audio, Vietnamese meaning, and options in photo order.
+    const lessons = [
+      {
+        number: 6, topic: 'Gia đình và ngôn ngữ', sections: [
+          { title: 'Chọn câu trả lời', questions: [
+            ['1', 'C', '玛丽是你妹妹吗？', 'Đúng, cô ấy là em gái tôi.', ['玛丽（Mǎlì）不是姐姐。', '玛丽有妹妹。', '对，她是我妹妹。', '妹妹不是玛丽。']],
+            ['2', 'A', '你爸爸今天忙不忙？', 'Ông ấy rất bận.', ['他很忙。', '他太忙。', '他很好。', '他也忙。']],
+            ['3', 'C', '你哥哥学汉语吗？', 'Không, anh ấy học tiếng Hàn.', ['他不学韩语。', '我哥哥学汉语。', '不，他学韩语。', '你弟弟学英语。']],
+            ['4', 'B', '这个汉语练习只有两道简单的题。你觉得难吗？', 'Không khó lắm.', ['太难。', '不太难。', '汉语很好。', '韩语很难。']],
+            ['5', 'A', '她是女老师吗？', 'Đúng, cô ấy là giáo viên nữ.', ['对，她是女老师。', '她是我的老师。', '她是妹妹的老师。', '他是马老师。']],
+            ['6', 'B', '你是男老师吗？', 'Không phải.', ['他是。', '不是。', '不难。', '不太难。']],
+            ['7', 'D', '他是哪国人？', 'Anh ấy là người Anh.', ['是法语。', '是英语。', '我不是法国人。', '他是英国人。']],
+            ['8', 'C', '你有哥哥吗？', 'Tôi có anh trai.', ['我有弟弟。', '我是哥哥。', '我有哥哥。', '一个哥哥。']],
+            ['9', 'A', '玛丽最近怎么样？', 'Cô ấy rất khỏe.', ['她很好。', '你不好。', '她很忙。', '妹妹很好。']],
+            ['10', 'D', '你觉得日语难吗？', 'Tiếng Nhật không khó lắm.', ['英语不难。', '汉语很难。', '俄语很难。', '日语不太难。']]
+          ], uncertain: ['4', '7', '10'] }
+        ]
+      },
+      {
+        number: 7, topic: 'Trường học và lịch hẹn', sections: [
+          { title: 'Chọn câu trả lời', questions: [
+            ['1', 'B', '你星期几去邮局？', 'Thứ Ba.', ['不去。', '星期二。', '今天去。', '我去学习。']],
+            ['2', 'C', '你说玛丽今天没空，她还去银行吗？', 'Cô ấy không đi.', ['她去银行。', '我姐姐去。', '她不去。', '今天去。']],
+            ['3', 'B', '他去哪儿寄信？', 'Đi bưu điện.', ['不去银行。', '去邮局。', '他回学校。', '我去取。']],
+            ['4', 'A', '今天是星期一，对吗？', 'Đúng.', ['对。', '对，他是。', '去。', '不去。']],
+            ['5', 'D', '你们今天回学校吗？', 'Chúng tôi không về.', ['你们回学校。', '他们回学校。', '我们去学校。', '我们不回。']],
+            ['6', 'A', '你学不学阿拉伯语？', 'Có học.', ['学。', '我弟弟学。', '我们学西班牙语。', '阿拉伯语很难。']],
+            ['7', 'B', '你有汉语书吗？', 'Tôi có.', ['明天有。', '我有。', '有他的信。', '没有，有他的。']],
+            ['8', 'C', '请问，这封信是你的吗？', 'Đúng, cảm ơn!', ['我的信。', '有你的。', '对，谢谢！', '不，对不起。']],
+            ['9', 'A', '今天星期几？', 'Hôm nay là thứ Sáu.', ['今天是星期五。', '明天是星期五。', '今天星期几？', '昨天不是星期五。']],
+            ['10', 'B', '我们下个星期的第一天见，好吗？', 'Hẹn gặp vào thứ Hai.', ['明天见。', '星期一见。', '去学校见。', '昨天见。']]
+          ] },
+          { title: 'Nghe hội thoại', questions: [
+            ['1', 'C', '你现在去哪儿？\n我回去上课，老师和同学都在等我。\n问：这个人要去哪儿？', 'Đi đến trường.', ['去银行', '去邮局', '去学校', '在这儿']],
+            ['2', 'B', '请问，你叫什么名字？\n我姓张，叫张彤。\n问：这个人叫什么名字？', 'Zhāng Tóng, tên riêng.', ['张东（Zhāng Dōng）', '张彤（Zhāng Tóng）', '张通（Zhāng Tōng）', '常彤（Cháng Tóng）']],
+            ['3', 'B', '你爸爸和你妈妈，谁学汉语？\n爸爸今天没课，只有妈妈学汉语。\n问：谁学汉语？', 'Mẹ.', ['爸爸', '妈妈', '我', '爸爸和妈妈']],
+            ['4', 'A', '这两个人都是你的同学吗，麦克？\n这位是我同学，那位是我老师。\n问：他们都是麦克的同学吗？', 'Một người phải, một người không phải.', ['一个是，一个不是', '他们是麦克的朋友', '他们是麦克哥哥的朋友', '他们是麦克的哥哥']],
+            ['5', 'D', '星期六你去哪儿？\n我要去天安门看看。\n问：星期六这个人要去哪儿？', 'Đi Thiên An Môn.', ['去学校', '去公园', '去学习', '去天安门']],
+            ['6', 'B', '请问，您的老师姓什么？\n她姓江，江水的江。\n问：老师姓什么？', 'Jiāng, họ Giang.', ['Qiāng', 'Jiāng', 'Zhāng', 'Xiāng']],
+            ['7', 'B', '今天有张东的信吗？\n没有。这里有一封信，是给王老师的。\n问：今天有谁的信？', 'Có thư của thầy hoặc cô Vương.', ['有张东的信', '有王老师的信', '张东是老师', '信是张东的']],
+            ['8', 'A', '这本英语书是姐姐的，还是弟弟的？\n是我妹妹的，她今天要用。\n问：这本英语书是谁的？', 'Sách tiếng Anh là của em gái.', ['英语书是妹妹的', '男的有英语书', '男的没有英语书', '女的没有英语书']],
+            ['9', 'C', '你和弟弟都学德语吗？\n我学德语，弟弟学日语。\n问：谁学日语？', 'Em trai học tiếng Nhật.', ['弟弟学习德语', '哥哥学习日语', '弟弟学习日语', '他们学习日语']],
+            ['10', 'C', '你觉得汉语的什么地方难？\n我觉得写汉字难，发音也难。\n问：这个人觉得什么难？', 'Chữ Hán và phát âm.', ['汉字', '发音', '汉字和发音', '法语难']]
+          ] },
+          { title: 'Bài tập về nhà', questions: [
+            ['1', 'C', '你是美国人吗？\n不是，我是英国人。你呢？\n我也是英国人。\n问：他们是哪国人？', 'Cả hai đều là người Anh.', ['男的是英国人，女的不是', '女的是英国人，男的不是', '他们都是英国人', '一个是英国人，一个是美国人']],
+            ['2', 'B', '你们两位都是学生吗？\n小张是学生，小王已经工作了。\n问：这两个人都是学生吗？', 'Một người là học sinh hoặc sinh viên, người kia thì không.', ['他们都是学生', '一个是学生，一个不是', '男的是老师', '女的是学生']],
+            ['3', 'D', '请问，您去哪儿？\n我去中山。\n问：他说的是哪个地方？', 'Zhōngshān, Trung Sơn.', ['Sòng Xiān', 'Sòng Shān', 'Cóng Shān', 'Zhōngshān']]
+          ] }
+        ]
+      },
+      {
+        number: 8, topic: 'Ăn uống và gọi món', sections: [
+          { title: 'Chọn câu trả lời', questions: [
+            ['1', 'B', '你要几个包子？', 'Bốn cái bánh bao.', ['一瓶啤酒。', '四个包子。', '我去食堂。', '我不喜欢吃。']],
+            ['2', 'B', '我们一起吃午饭，怎么样？', 'Được.', ['我们吃一些米饭。', '好。', '米饭不好。', '我们不吃。']],
+            ['3', 'B', '我们这儿有茶和啤酒。您还想喝点儿别的吗？', 'Có cà phê không?', ['都不要。', '有咖啡吗？', '我要去食堂。', '我有书。']],
+            ['4', 'C', '这里没有馒头，我们去别的地方吃吧。', 'Được thôi.', ['有馒头吗？', '食堂很好。', '好吧。', '不太好。']],
+            ['5', 'D', '今天有杂志吗？', 'Không có.', ['要包子。', '有报纸。', '饺子也可以。', '没有。']],
+            ['6', 'A', '您要哪种啤酒？', 'Bia Thanh Đảo.', ['青岛啤酒。', '德国和中国啤酒。', '我不喝啤酒。', '我没有啤酒。']],
+            ['7', 'C', '鸡蛋汤没有了，面条还有。您要几碗面条？', 'Một bát mì.', ['一个饺子。', '一碗鸡蛋汤。', '一碗面条。', '一瓶啤酒。']],
+            ['8', 'D', '你爸爸喝啤酒，对吗？你妈妈也喝吗？', 'Bố uống, mẹ không uống.', ['哥哥喝。', '我们家人都喝。', '爸爸、妈妈也不喝。', '爸爸喝，妈妈不喝。']],
+            ['9', 'B', '您要面前这些，还是那边那些？', 'Tôi muốn những cái này.', ['我要一些。', '我要这些。', '我要别的。', '我不要那些。']],
+            ['10', 'B', '你去哪儿吃饭？', 'Tôi về nhà ăn cơm.', ['我去邮局。', '我回家吃饭。', '我在家。', '我不去那儿。']]
+          ] },
+          { title: 'Nghe hội thoại', questions: [
+            ['1', 'C', '你去食堂吗？\n去。你呢？\n我也去。\n问：谁去食堂？', 'Cả hai đều đi.', ['女的', '男的', '他们都去', '没有人去']],
+            ['2', 'B', '今天没有饺子。你可以吃米饭，也可以吃包子。\n好，我看看。\n问：今天可以点什么？', 'Cơm hoặc bánh bao.', ['饺子', '米饭或包子', '饺子和米饭', '饺子和包子']],
+            ['3', 'B', '你喝茶还是喝咖啡？\n我今天不喝咖啡，给我一杯茶吧。\n问：这个人要喝什么？', 'Trà.', ['咖啡', '茶', '茶、咖啡都不喝', '茶、咖啡都喝']],
+            ['4', 'D', '您要吃什么？\n三个包子，还要一碗鸡蛋汤。\n问：客人点了什么？', 'Ba cái bánh bao và một bát canh trứng.', ['一个包子和一碗鸡蛋汤', '一碗米饭和一碗鸡蛋汤', '三碗米饭和一碗鸡蛋汤', '三个包子和一碗鸡蛋汤']],
+            ['5', 'C', '你去图书馆借什么？\n我想借一本英语书和一本汉语杂志。\n问：这个人要借什么？', 'Sách tiếng Anh và tạp chí tiếng Trung.', ['书', '杂志', '英语书和汉语杂志', '汉语书和英语杂志']],
+            ['6', 'C', '玛丽，这本杂志是你的吗？\n不是我的，是我姐姐的。\n问：这本杂志是谁的？', 'Tạp chí là của chị gái Mary.', ['杂志不是姐姐的', '杂志是玛丽的', '杂志是玛丽姐姐的', '杂志是她们的']],
+            ['7', 'A', '你要吃面条吗？\n我想吃饺子。你呢？\n我吃面条。\n问：男的想吃什么？', 'Anh ấy muốn ăn sủi cảo.', ['他要吃饺子', '他要吃面条', '他们都吃饺子', '他们都吃面条'], ['女', '男', '女']],
+            ['8', 'D', '你今天还吃中国面条吗？\n我想换一换，今天试试日本面条。\n问：他今天吃什么？', 'Hôm nay ăn mì Nhật.', ['他不喜欢中国面条', '他喜欢日本面条', '今天不吃面条', '今天吃日本面条']],
+            ['9', 'A', '你什么时候去邮局？\n现在是中午，我吃完午饭，今天下午去。\n问：她什么时候去邮局？', 'Chiều nay.', ['今天下午', '明天下午', '今天中午', '明天中午']]
+          ] },
+          { title: 'Bài tập về nhà', questions: [
+            ['1', 'C', '您要几个馒头？\n我不要馒头，请给我两个包子。\n问：客人买什么？', 'Hai cái bánh bao.', ['一个面包', '两个馒头', '两个包子', '一个包子']],
+            ['2', 'D', '在我们两个国家，很多男人喝啤酒。\n是吗？我知道你说的那些女人都不喝。\n问：对话说那些女人喝啤酒吗？', 'Phụ nữ không uống bia.', ['他们都喜欢喝啤酒', '两国人都喜欢喝啤酒', '两国男人都喜欢喝啤酒', '女人不喝啤酒']],
+            ['3①', 'C', '你要米饭还是面条？\n我吃饺子。你呢？\n我也吃饺子。\n问：他们吃什么？', 'Cả hai đều ăn sủi cảo.', ['女的吃米饭', '女的吃面条', '都吃饺子', '米饭和面条']],
+            ['3②', 'C', '我很喜欢吃饺子。你喜欢吗？\n喜欢，我也常常吃。\n问：谁喜欢吃饺子？', 'Cả hai đều thích.', ['男的', '女的', '他们都喜欢', '他们都不喜欢']],
+            ['4', 'A', '你现在要咖啡吗？\n今天我已经喝过咖啡了。现在给我一杯茶吧。\n问：他现在想喝什么？', 'Bây giờ anh ấy muốn uống trà.', ['他现在想喝茶', '他中午喝咖啡', '他下午喝咖啡', '他不喜欢喝咖啡']]
+          ] }
+        ]
+      },
+      {
+        number: 9, topic: 'Mua sắm và giá cả', sections: [
+          { title: 'Chọn câu trả lời', questions: [
+            ['1', 'B', '请问，您要几斤苹果？', 'Ba cân táo (1,5 kg).', ['我还要别的。', '三斤苹果。', '还要一些。', '还要吧。']],
+            ['2', 'C', '你是来买橘子的，对吗？', 'Đúng vậy.', ['你要什么？', '你买多少？', '是的。', '我有橘子。']],
+            ['3', 'B', '这本书五块五，你给了十块。你要我找你多少钱？', 'Thối lại cho tôi 4 tệ rưỡi.', ['不找钱。', '找我四块五。', '给我四块五。', '找我一些钱。']],
+            ['4', 'A', '两斤香蕉多少钱？', 'Hai cân giá 5 tệ.', ['五块钱两斤。', '没有香蕉。', '在这儿卖。', '他卖。']],
+            ['5', 'A', '今天妈妈想吃什么水果，你知道吗？', 'Bạn hỏi mẹ bạn nhé.', ['你问你妈妈吧。', '这个商店的水果不贵。', '对，水果也贵。', '也很贵。']],
+            ['6', 'D', '您要一斤还是两斤苹果？', 'Lấy một cân (500 g).', ['我买了一斤，他没买。', '我们两个都要。', '我们还要两斤。', '要一斤。']],
+            ['7', 'A', '桌上刚才有五个包子，现在还剩几个？', 'Còn hai cái.', ['还有两个。', '也有别的老师。', '也有两个老师。', '不要。']],
+            ['8', 'A', '老板，我买两斤，一共该给你多少钱？', 'Bạn đưa 16 tệ nhé.', ['你给16吧。', '给你16块。', '找你16块。', '一斤16。']],
+            ['9', 'B', '您要多少饺子？一斤吗？', 'Lấy nửa cân (250 g).', ['请问多少钱一斤？', '要半斤。', '给您钱。', '挺好的。']],
+            ['10', 'C', '请给我半斤包子，我在这里等。', 'Vâng, vui lòng đợi một lát.', ['多少钱？', '谢谢！', '好，请等一会儿。', '给您钱。']]
+          ] },
+          { title: 'Nghe hội thoại', questions: [
+            ['1', 'A', '您好，您要买什么？\n请给我两斤苹果和一斤香蕉。\n问：这个人正在做什么？', 'Mua đồ.', ['买东西', '吃饭', '卖啤酒', '去商店']],
+            ['2', 'C', '一杯茶二十块，一杯咖啡二十五块。\n我各要一杯，一共四十五块，对吗？\n问：四十五块是什么的价钱？', 'Trà và cà phê tổng cộng 45 tệ.', ['咖啡45块', '茶45块', '茶和咖啡共45块', '两杯咖啡45块']],
+            ['3', 'C', '今天有葡萄和西瓜，您要什么？\n我想吃西瓜，葡萄今天不买。\n问：她要什么？', 'Cô ấy muốn mua dưa hấu.', ['她买葡萄', '西瓜很贵', '她要西瓜', '葡萄、西瓜都不买'], ['男', '女']],
+            ['4', 'B', '这个包子多少钱一个？\n一个四元。\n问：一个包子多少钱？', '4 tệ.', ['1元', '4元', '8元', '16元']],
+            ['5', 'C', '您要几个包子？\n我不按个买。给我称半斤吧。\n问：她要多少包子？', 'Cô ấy muốn mua nửa cân bánh bao (250 g).', ['她要10个包子', '她要12个包子', '她要半斤包子', '她要三个包子'], ['男', '女']],
+            ['6', 'D', '这儿的苹果多少钱一斤？\n三块钱一斤。\n我先看看。\n问：苹果多少钱一斤？', 'Táo giá 3 tệ một cân (500 g).', ['她买两斤苹果', '苹果很贵', '她买六斤苹果', '苹果三块钱一斤']],
+            ['7', 'B', '您要多少包子和饺子？\n我要三两包子，再来半斤饺子。\n问：客人买了什么？', '150 g bánh bao và 250 g sủi cảo.', ['三两包子、二两饺子', '三两包子、半斤饺子', '半斤饺子，不要包子', '三两包子、三两饺子']],
+            ['8', 'A', '这些水果一共六十块。\n我给您一百块。\n问：应该找多少钱？', 'Nên thối lại 40 tệ.', ['应该找40块', '应该找30块', '葡萄和苹果一共35块', '苹果和香蕉一共45块']],
+            ['9', 'B', '你们国家的苹果便宜吗？\n苹果比较贵，葡萄很便宜。\n问：女的的国家什么水果便宜？', 'Ở nước của cô ấy, nho rẻ.', ['女的的国家苹果便宜', '女的的国家葡萄便宜', '女的的国家没有西瓜', '男的喜欢葡萄和西瓜'], ['男', '女']]
+          ] }
+        ]
+      }
+    ];
+  </script>
+  <script>
+    const letters = ['A', 'B', 'C', 'D'];
+    const sections = lessons.flatMap(({ number, topic, sections }) => sections.map((section, index) => ({
+      ...section, number, topic, id: `${number}-${index + 1}`
+    })));
+    const storageKey = 'on-tap-tieng-trung-6-9.v1';
+    const saved = readStorage();
+    const attempts = Object.fromEntries(sections.map(section => [section.id, loadAttempt(section, saved.attempts?.[section.id])]));
+    let active = sections.find(section => section.id === saved.active) ?? sections[0];
+    let pendingAction = null;
+    let speaking = null;
+    const $ = id => document.getElementById(id);
+    const speech = window.speechSynthesis;
+    const sectionButtons = new Map();
+    const lessonGroups = new Map();
+
+    function readStorage() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey)) ?? {};
+      } catch {
+        return {};
+      }
+    }
+
+    function loadAttempt(section, stored) {
+      const answers = section.questions.map((_, index) => {
+        const answer = stored?.answers?.[index];
+        return letters.includes(answer) ? answer : null;
+      });
+      const page = Number.isInteger(stored?.page) && stored.page >= 0 && stored.page < answers.length ? stored.page : 0;
+      return { answers, page, submitted: stored?.submitted === true };
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({ active: active.id, attempts }));
+      } catch {
+        // The quiz still works for this visit when browser storage is unavailable.
+      }
+    }
+
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function countAnswered(attempt) {
+      return attempt.answers.filter(Boolean).length;
+    }
+
+    function buildLessonMenu() {
+      for (const lesson of lessons) {
+        const group = element('details', undefined, 'lesson');
+        const summary = element('summary');
+        const title = element('span', `Bài ${lesson.number}`, 'lesson-title');
+        title.append(element('small', lesson.topic));
+        const badge = element('span', String(lesson.number), 'lesson-number');
+        badge.setAttribute('aria-hidden', 'true');
+        summary.append(badge, title);
+        group.append(summary);
+        const list = element('div', undefined, 'sections');
+
+        for (const section of sections.filter(item => item.number === lesson.number)) {
+          const button = element('button', undefined, 'section-button');
+          button.type = 'button';
+          const count = element('span', undefined, 'section-count');
+          button.append(element('span', section.title), count);
+          button.addEventListener('click', () => {
+            active = section;
+            persist();
+            render(true);
+          });
+          sectionButtons.set(section.id, { button, count });
+          list.append(button);
+        }
+
+        group.append(list);
+        lessonGroups.set(lesson.number, group);
+        $('lessons').append(group);
+      }
+    }
+
+    function updateLessonMenu() {
+      for (const section of sections) {
+        const { button, count } = sectionButtons.get(section.id);
+        const attempt = attempts[section.id];
+        count.textContent = `${countAnswered(attempt)}/${section.questions.length}`;
+        button.setAttribute('aria-current', String(section.id === active.id));
+      }
+    }
+
+    function renderOptions(question, attempt) {
+      const [, correct, , , choices] = question;
+      const selected = attempt.answers[attempt.page];
+      $('options').replaceChildren(...choices.map((choice, index) => {
+        const letter = letters[index];
+        const wrapper = element('div', undefined, 'option-wrapper');
+        const input = element('input', undefined, 'visually-hidden');
+        input.type = 'radio';
+        input.name = 'answer';
+        input.id = `answer-${letter}`;
+        input.value = letter;
+        input.checked = selected === letter;
+        input.disabled = attempt.submitted;
+        input.addEventListener('change', () => {
+          attempt.answers[attempt.page] = letter;
+          persist();
+          updateOverview();
+          updateLessonMenu();
+        });
+
+        const option = element('label', undefined, 'option');
+        option.htmlFor = input.id;
+        const content = element('span', undefined, 'option-content');
+        const text = element('span', choice, 'option-text zh');
+        text.lang = /\p{Script=Han}/u.test(choice) ? 'zh-Hans' : 'zh-Latn-pinyin';
+        content.append(text);
+        if (attempt.submitted && letter === correct) {
+          option.classList.add('correct');
+          content.append(element('span', 'Đáp án theo ảnh', 'answer-status'));
+        } else if (attempt.submitted && letter === selected) {
+          option.classList.add('incorrect');
+          content.append(element('span', 'Bạn đã chọn', 'answer-status'));
+        }
+        option.append(element('span', letter, 'letter'), content);
+        wrapper.append(input, option);
+        return wrapper;
+      }));
+    }
+
+    function setTranscript(visible) {
+      $('transcript').hidden = !visible;
+      $('transcript-toggle').setAttribute('aria-expanded', String(visible));
+      $('transcript-toggle').textContent = visible ? 'Ẩn lời thoại' : 'Xem lời thoại';
+    }
+
+    function stopAudio() {
+      speaking = null;
+      speech?.cancel();
+      $('listen-label').textContent = 'Nghe câu này';
+    }
+
+    function playAudio() {
+      if (speaking) {
+        stopAudio();
+        return;
+      }
+      const message = $('voice-message');
+      const voices = speech?.getVoices() ?? [];
+      const chinese = voices.filter(voice => /^zh(?:[-_]|$)/i.test(voice.lang) && !/[-_](HK|MO)$/i.test(voice.lang));
+      const voice = chinese.find(item => /^zh[-_](CN|Hans)$/i.test(item.lang)) ?? chinese[0];
+      if (!speech || typeof SpeechSynthesisUtterance !== 'function' || (voices.length && !voice)) {
+        message.textContent = 'Thiết bị hiện thiếu giọng đọc tiếng Trung. Bạn có thể xem lời thoại để làm câu này.';
+        message.hidden = false;
+        setTranscript(true);
+        return;
+      }
+
+      message.hidden = true;
+      const utterance = new SpeechSynthesisUtterance($('transcript').textContent.replaceAll('\n', '　'));
+      utterance.lang = voice?.lang ?? 'zh-CN';
+      if (voice) utterance.voice = voice;
+      utterance.rate = 0.82;
+      speaking = utterance;
+      $('listen-label').textContent = 'Dừng nghe';
+      utterance.onend = () => {
+        if (speaking === utterance) stopAudio();
+      };
+      utterance.onerror = () => {
+        if (speaking !== utterance) return;
+        stopAudio();
+        message.textContent = 'Trình duyệt chưa phát được giọng đọc. Mình đã mở lời thoại để bạn tiếp tục.';
+        message.hidden = false;
+        setTranscript(true);
+      };
+      speech.speak(utterance);
+    }
+
+    function renderFeedback(question, attempt) {
+      const feedback = $('feedback');
+      feedback.hidden = !attempt.submitted;
+      feedback.replaceChildren();
+      feedback.className = 'feedback';
+      if (!attempt.submitted) return;
+
+      const [number, key, , meaning] = question;
+      const selected = attempt.answers[attempt.page];
+      const exact = selected === key;
+      if (!selected) feedback.classList.add('unanswered');
+      else if (!exact) feedback.classList.add('incorrect');
+      const status = !selected ? 'Bạn bỏ qua câu này' : exact ? 'Bạn chọn đúng' : 'Bạn chọn sai';
+      feedback.append(element('strong', `${status} · Đáp án ${key}`), element('span', meaning));
+      if (active.uncertain?.includes(number)) {
+        feedback.append(element('span', 'Ảnh có hai dấu khoanh ở câu này. Điểm tạm tính theo dấu khoanh rõ hơn.'));
+      }
+    }
+
+    function updateOverview() {
+      const attempt = attempts[active.id];
+      const count = countAnswered(attempt);
+      const total = active.questions.length;
+      $('progress-text').textContent = `Đã chọn ${count}/${total} câu`;
+      $('progress').max = total;
+      $('progress').value = count;
+      const wrong = [];
+      let correct = 0;
+      const grid = active.questions.map(([number, key], index) => {
+        const answer = attempt.answers[index];
+        const button = element('button', number, 'number');
+        button.type = 'button';
+        button.setAttribute('aria-current', String(index === attempt.page));
+        let status = answer ? 'đã chọn' : 'chưa chọn';
+        if (attempt.submitted) {
+          if (answer === key) {
+            correct += 1;
+            status = 'đúng';
+          } else {
+            wrong.push(index);
+            status = answer ? 'sai' : 'bỏ qua';
+          }
+        }
+        button.setAttribute('aria-label', `Câu ${number}, ${status}`);
+        if (answer) button.classList.add(attempt.submitted && answer !== key ? 'missed' : 'done');
+        else if (attempt.submitted) button.classList.add('unanswered');
+        button.addEventListener('click', () => goTo(index));
+        return button;
+      });
+      $('number-grid').replaceChildren(...grid);
+      $('submit').hidden = attempt.submitted;
+      $('submit').disabled = count === 0;
+      $('reset').hidden = !attempt.submitted;
+      $('review').hidden = !attempt.submitted || wrong.length === 0;
+      $('score').hidden = !attempt.submitted;
+      if (attempt.submitted) {
+        $('score').replaceChildren(element('strong', `${correct}/${total} đúng`), element('p', `${count - correct} sai · ${total - count} bỏ qua`));
+      }
+    }
+
+    function render(moveFocus = false) {
+      stopAudio();
+      const attempt = attempts[active.id];
+      const question = active.questions[attempt.page];
+      const [number, , sample, , , speakers = []] = question;
+      $('section-kicker').textContent = `Bài ${active.number} · ${active.topic}`;
+      $('section-title').textContent = active.title;
+      $('question-title').textContent = `Câu ${number}`;
+      $('position').textContent = `${attempt.page + 1} / ${active.questions.length}`;
+      $('transcript').textContent = sample.split('\n').map((line, index) => speakers[index] ? `${speakers[index]}：${line}` : line).join('\n');
+      $('voice-message').hidden = true;
+      setTranscript(false);
+      $('previous').disabled = attempt.page === 0;
+      const last = attempt.page === active.questions.length - 1;
+      $('next').textContent = last && !attempt.submitted ? 'Đến phần chấm điểm' : 'Câu tiếp';
+      $('next').disabled = last && attempt.submitted;
+      lessonGroups.get(active.number).open = true;
+      renderOptions(question, attempt);
+      renderFeedback(question, attempt);
+      updateLessonMenu();
+      updateOverview();
+      if (moveFocus) $('question-title').focus();
+    }
+
+    function goTo(index) {
+      if (index < 0 || index >= active.questions.length) return;
+      attempts[active.id].page = index;
+      persist();
+      render(true);
+    }
+
+    function askConfirmation(title, description, label, action) {
+      pendingAction = action;
+      $('dialog-title').textContent = title;
+      $('dialog-description').textContent = description;
+      $('confirm-button').textContent = label;
+      const dialog = $('confirmation');
+      dialog.returnValue = 'cancel';
+      dialog.showModal();
+    }
+
+    function submit() {
+      const attempt = attempts[active.id];
+      attempt.submitted = true;
+      const firstWrong = active.questions.findIndex(([, key], index) => key !== attempt.answers[index]);
+      goTo(firstWrong < 0 ? 0 : firstWrong);
+    }
+
+    $('total').textContent = sections.reduce((total, section) => total + section.questions.length, 0);
+    $('listen').addEventListener('click', playAudio);
+    $('transcript-toggle').addEventListener('click', () => setTranscript($('transcript').hidden));
+    $('previous').addEventListener('click', () => goTo(attempts[active.id].page - 1));
+    $('next').addEventListener('click', () => {
+      const attempt = attempts[active.id];
+      if (attempt.page < active.questions.length - 1) {
+        goTo(attempt.page + 1);
+      } else if (!attempt.submitted) {
+        const firstBlank = attempt.answers.indexOf(null);
+        if (countAnswered(attempt) === 0) goTo(firstBlank);
+        else $('submit').focus();
+      }
+    });
+    $('submit').addEventListener('click', () => {
+      const left = active.questions.length - countAnswered(attempts[active.id]);
+      if (left === 0) submit();
+      else askConfirmation('Chấm điểm phần này?', `Bạn còn ${left} câu chưa chọn. Các câu này sẽ được tính là bỏ qua.`, 'Chấm điểm', submit);
+    });
+    $('confirmation').addEventListener('close', () => {
+      const action = pendingAction;
+      pendingAction = null;
+      if ($('confirmation').returnValue === 'confirm') action?.();
+    });
+    $('review').addEventListener('click', () => {
+      const attempt = attempts[active.id];
+      const wrong = active.questions.flatMap(([, key], index) => key === attempt.answers[index] ? [] : [index]);
+      goTo(wrong.find(index => index > attempt.page) ?? wrong[0]);
+    });
+    $('reset').addEventListener('click', () => {
+      askConfirmation('Làm lại phần này?', 'Kết quả và lựa chọn của phần đang mở sẽ được xóa để bạn bắt đầu lại.', 'Làm lại', () => {
+        attempts[active.id] = loadAttempt(active);
+        goTo(0);
+      });
+    });
+    window.addEventListener('pagehide', stopAudio);
+    buildLessonMenu();
+    render();
+  </script>
+</body>
+</html>
