@@ -243,7 +243,7 @@
             ['8', 'C', '你有哥哥吗？', 'Tôi có anh trai.', ['我有弟弟。', '我是哥哥。', '我有哥哥。', '一个哥哥。']],
             ['9', 'A', '玛丽最近怎么样？', 'Cô ấy rất khỏe.', ['她很好。', '你不好。', '她很忙。', '妹妹很好。']],
             ['10', 'D', '你觉得日语难吗？', 'Tiếng Nhật không khó lắm.', ['英语不难。', '汉语很难。', '俄语很难。', '日语不太难。']]
-          ], uncertain: ['4', '7', '10'] }
+          ] }
         ]
       },
       {
@@ -255,7 +255,7 @@
             ['4', 'A', '今天是星期一，对吗？', 'Đúng.', ['对。', '对，他是。', '去。', '不去。']],
             ['5', 'D', '你们今天回学校吗？', 'Chúng tôi không về.', ['你们回学校。', '他们回学校。', '我们去学校。', '我们不回。']],
             ['6', 'A', '你学不学阿拉伯语？', 'Có học.', ['学。', '我弟弟学。', '我们学西班牙语。', '阿拉伯语很难。']],
-            ['7', 'B', '你有汉语书吗？', 'Tôi có.', ['明天有。', '我有。', '有他的信。', '没有，有他的。']],
+            ['7', 'D', '今天有没有我的信？', 'Không có thư của bạn, có thư của anh ấy.', ['明天有。', '我有。', '有他的信。', '没有，有他的。']],
             ['8', 'C', '请问，这封信是你的吗？', 'Đúng, cảm ơn!', ['我的信。', '有你的。', '对，谢谢！', '不，对不起。']],
             ['9', 'A', '今天星期几？', 'Hôm nay là thứ Sáu.', ['今天是星期五。', '明天是星期五。', '今天星期几？', '昨天不是星期五。']],
             ['10', 'B', '我们下个星期的第一天见，好吗？', 'Hẹn gặp vào thứ Hai.', ['明天见。', '星期一见。', '去学校见。', '昨天见。']]
@@ -463,7 +463,7 @@
         content.append(text);
         if (attempt.submitted && letter === correct) {
           option.classList.add('correct');
-          content.append(element('span', 'Đáp án theo ảnh', 'answer-status'));
+          content.append(element('span', 'Đáp án đúng', 'answer-status'));
         } else if (attempt.submitted && letter === selected) {
           option.classList.add('incorrect');
           content.append(element('span', 'Bạn đã chọn', 'answer-status'));
@@ -529,16 +529,13 @@
       feedback.className = 'feedback';
       if (!attempt.submitted) return;
 
-      const [number, key, , meaning] = question;
+      const [, key, , meaning] = question;
       const selected = attempt.answers[attempt.page];
       const exact = selected === key;
       if (!selected) feedback.classList.add('unanswered');
       else if (!exact) feedback.classList.add('incorrect');
       const status = !selected ? 'Bạn bỏ qua câu này' : exact ? 'Bạn chọn đúng' : 'Bạn chọn sai';
       feedback.append(element('strong', `${status} · Đáp án ${key}`), element('span', meaning));
-      if (active.uncertain?.includes(number)) {
-        feedback.append(element('span', 'Ảnh có hai dấu khoanh ở câu này. Điểm tạm tính theo dấu khoanh rõ hơn.'));
-      }
     }
 
     function updateOverview() {
