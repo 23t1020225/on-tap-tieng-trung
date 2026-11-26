@@ -596,7 +596,7 @@
       setTranscript(false);
       $('previous').disabled = attempt.page === 0;
       const last = attempt.page === active.questions.length - 1;
-      $('next').textContent = last && !attempt.submitted ? 'Đến phần chấm điểm' : 'Câu tiếp';
+      $('next').textContent = last && !attempt.submitted ? 'Chấm điểm' : 'Câu tiếp';
       $('next').disabled = last && attempt.submitted;
       lessonGroups.get(active.number).open = true;
       renderOptions(question, attempt);
@@ -630,6 +630,14 @@
       goTo(firstWrong < 0 ? 0 : firstWrong);
     }
 
+    function requestSubmit() {
+      const answered = countAnswered(attempts[active.id]);
+      const left = active.questions.length - answered;
+      if (answered === 0) goTo(0);
+      else if (left === 0) submit();
+      else askConfirmation('Chấm điểm phần này?', `Bạn còn ${left} câu chưa chọn. Các câu này sẽ được tính là bỏ qua.`, 'Chấm điểm', submit);
+    }
+
     $('total').textContent = sections.reduce((total, section) => total + section.questions.length, 0);
     $('listen').addEventListener('click', playAudio);
     $('transcript-toggle').addEventListener('click', () => setTranscript($('transcript').hidden));
@@ -638,17 +646,9 @@
       const attempt = attempts[active.id];
       if (attempt.page < active.questions.length - 1) {
         goTo(attempt.page + 1);
-      } else if (!attempt.submitted) {
-        const firstBlank = attempt.answers.indexOf(null);
-        if (countAnswered(attempt) === 0) goTo(firstBlank);
-        else $('submit').focus();
-      }
+      } else if (!attempt.submitted) requestSubmit();
     });
-    $('submit').addEventListener('click', () => {
-      const left = active.questions.length - countAnswered(attempts[active.id]);
-      if (left === 0) submit();
-      else askConfirmation('Chấm điểm phần này?', `Bạn còn ${left} câu chưa chọn. Các câu này sẽ được tính là bỏ qua.`, 'Chấm điểm', submit);
-    });
+    $('submit').addEventListener('click', requestSubmit);
     $('confirmation').addEventListener('close', () => {
       const action = pendingAction;
       pendingAction = null;
